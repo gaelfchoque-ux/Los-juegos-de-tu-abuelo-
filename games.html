@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" /><img src="logo.svg" width="130" alt="EmuStation Logo">
+  <title>EmuStation</title>
+  <style>los juegos de tu abuelo
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #b3ecff, #8fd3f4);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px;
+}
+
+.container {
+  width: 90%;
+  max-width: 420px;
+}
+
+.search-main {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 30px;
+  border: none;
+  font-size: 18px;
+  outline: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  margin-bottom: 25px;
+}
+
+.section {
+  margin-bottom: 15px;
+}
+
+.section-btn {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 30px;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-btn::after {
+  content: '▾';
+  font-size: 18px;
+}
+
+.list {
+  margin-top: 10px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  padding: 10px;
+  display: none;
+}
+
+.list a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 15px;
+  text-decoration: none;
+  color: #333;
+  transition: background 0.2s;
+}
+
+.list a:hover {
+  background: #e6f7ff;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Barra principal de búsqueda -->
+    <input
+      type="text"
+      class="search-main"
+      placeholder="EmuStation"
+    /><!-- Sección Juegos -->
+<div class="section">
+  <button class="section-btn" onclick="toggleList('juegos')">Juegos</button>
+  <div class="list" id="juegos">
+    <a href="#">Próximamente</a>
+  </div>
+</div>
+
+<!-- Sección Emuladores -->
+<div class="section">
+  <button class="section-btn" onclick="toggleList('emuladores')">Emuladores</button>
+  <div class="list" id="emuladores">
+    <a href="https://www.mediafire.com/file/d7qbq4npmefeisi/android-latest.apk/file" target="_blank">
+      Emulador PSVita
+    </a>
+  </div>
+</div>
+
+  </div>  <script>
+    function toggleList(id) {
+      const list = document.getElementById(id);
+      const allLists = document.querySelectorAll('.list');
+
+      allLists.forEach(l => {
+        if (l !== list) l.style.display = 'none';
+      });
+
+      list.style.display = list.style.display === 'block' ? 'none' : 'block';
+    }
+  </script></body>
+</html>
